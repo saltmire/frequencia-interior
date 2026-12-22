@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Frequência Interior — cliques</title>
+<style>body{font-family:Arial,sans-serif;background:#0B0B2E;color:#F4F1FF;padding:24px;max-width:560px;margin:auto}h1{font-size:1.4rem;color:#F5C451}table{width:100%;border-collapse:collapse;margin:16px 0}td,th{padding:10px;border-bottom:1px solid rgba(255,255,255,.15);text-align:left}td:last-child,th:last-child{text-align:right;font-weight:bold}p{color:#C9C2E8;line-height:1.5}</style></head>
+<body><h1>Frequência Interior — visitas e cliques</h1><p id="dia"></p><div id="t">Carregando…</div>
+<p>Contadores gratuitos (Abacus), sem cookies. “Hoje” zera à meia-noite do aparelho de quem visita. Origem vem do UTM do link (ex.: ?utm_source=instagram) ou do site de onde a pessoa veio.</p>
+<script>
+var NS='saltmire-frequencia-interior',API='https://abacus.jasoncameron.dev/get/'+NS+'/';
+var d=new Date(),dia=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+document.getElementById('dia').textContent='Hoje: '+dia;
+var linhas=[['Visitas à vitrine','visita-vitrine'],['Visitas hoje','visita-vitrine-'+dia],
+['Cliques no Guia R$ 19,90','clique-guia'],['Cliques na Jornada R$ 47','clique-jornada'],
+['Cliques Livro 1','clique-livro1'],['Cliques Livro 2','clique-livro2'],['Cliques Livro 3','clique-livro3'],
+['Cliques Instagram','clique-instagram'],['Cliques YouTube','clique-youtube'],
+['Vieram do Instagram','origem-vitrine-instagram'],['Vieram do YouTube','origem-vitrine-youtube'],
+['Vieram do TikTok','origem-vitrine-tiktok'],['Vieram direto','origem-vitrine-direto'],
+['Visitas ao catálogo GEO','visita-catalogo']];
+Promise.all(linhas.map(function(l){return fetch(API+l[1]).then(function(r){return r.ok?r.json():{value:0}}).then(function(j){return[l[0],j.value||0]}).catch(function(){return[l[0],'—']})}))
+.then(function(rs){document.getElementById('t').innerHTML='<table>'+rs.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+'</table>'});
+</script></body></html>

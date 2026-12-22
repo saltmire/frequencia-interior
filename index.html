@@ -35,7 +35,7 @@ li strong{color:var(--text);font-weight:normal}
 footer{margin-top:30px;color:var(--muted);font-size:.82rem;line-height:1.5}
 </style>
 </head>
-<body>
+<body data-page="vitrine">
 <main>
   <div class="rings" aria-hidden="true"></div>
   <h1>Frequência <em>Interior</em></h1>
@@ -45,7 +45,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.82rem;line-height:1.5}
     <h2>Guia 21 Dias de Palavra e Energia</h2>
     <p>5 minutos por dia para mudar sua frequência interior. 21 práticas guiadas, com áudios bônus de respiração e das 7 manhãs.</p>
     <p class="price">R$ 19,90</p>
-    <a class="btn" href="https://pay.kiwify.com.br/5aAjmH3">Quero o guia</a>
+    <a class="btn" href="https://pay.kiwify.com.br/5aAjmH3" data-track="guia">Quero o guia</a>
   </section>
 
   <section class="card">
@@ -55,24 +55,40 @@ footer{margin-top:30px;color:var(--muted);font-size:.82rem;line-height:1.5}
 
   <section class="card">
     <h2>Jornada 21 Dias</h2>
-    <p>A condução completa, dia a dia, para quem quer ir mais fundo: 21 módulos guiados, diário de registro e revisões semanais.</p><p class="price">R$ 47,00</p><a class="btn" href="https://pay.kiwify.com.br/E3EzuAO">Quero a Jornada</a>
+    <p>A condução completa, dia a dia, para quem quer ir mais fundo: 21 módulos guiados, diário de registro e revisões semanais.</p><p class="price">R$ 47,00</p><a class="btn" href="https://pay.kiwify.com.br/E3EzuAO" data-track="jornada">Quero a Jornada</a>
   </section>
 
   <section class="card">
     <h2>Série de livros Frequência Interior</h2>
     <ul>
-      <li><strong>Livro 1 — Você Atrai o Que Você É</strong> · R$ 14,90<br>Paz e o estado de onde você vive.<a class="btn" style="margin-top:10px" href="https://pay.kiwify.com.br/GcOtdE7">Comprar por R$ 14,90</a></li>
-      <li><strong>Livro 2 — O Dinheiro Responde a Quem Você É</strong> · R$ 14,90<br>Prosperidade como estado, não como frase.<a class="btn" style="margin-top:10px" href="https://pay.kiwify.com.br/MfeoNER">Comprar por R$ 14,90</a></li>
-      <li><strong>Livro 3 — O Perdão Muda Quem Você É</strong> · R$ 14,90<br>Iluminar a sombra, soltar a mágoa e voltar para dentro.<a class="btn" style="margin-top:10px" href="https://pay.kiwify.com.br/EJTu6PV">Comprar por R$ 14,90</a></li>
+      <li><strong>Livro 1 — Você Atrai o Que Você É</strong> · R$ 14,90<br>Paz e o estado de onde você vive.<a class="btn" style="margin-top:10px" href="https://pay.kiwify.com.br/GcOtdE7" data-track="livro1">Comprar por R$ 14,90</a></li>
+      <li><strong>Livro 2 — O Dinheiro Responde a Quem Você É</strong> · R$ 14,90<br>Prosperidade como estado, não como frase.<a class="btn" style="margin-top:10px" href="https://pay.kiwify.com.br/MfeoNER" data-track="livro2">Comprar por R$ 14,90</a></li>
+      <li><strong>Livro 3 — O Perdão Muda Quem Você É</strong> · R$ 14,90<br>Iluminar a sombra, soltar a mágoa e voltar para dentro.<a class="btn" style="margin-top:10px" href="https://pay.kiwify.com.br/EJTu6PV" data-track="livro3">Comprar por R$ 14,90</a></li>
     </ul>
   </section>
 
   <nav class="social">
-    <a href="https://www.instagram.com/frequencia.interior.diario">Instagram</a>
-    <a href="https://www.youtube.com/@FrequenciaInteriorDiario">YouTube</a>
+    <a href="https://www.instagram.com/frequencia.interior.diario" data-track="instagram">Instagram</a>
+    <a href="https://www.youtube.com/@FrequenciaInteriorDiario" data-track="youtube">YouTube</a>
   </nav>
 
   <footer>Um tema por dia, para mudar por dentro.<br>Frequência Interior</footer>
 </main>
+<script>
+(function(){try{
+var NS='saltmire-frequencia-interior',API='https://abacus.jasoncameron.dev/hit/'+NS+'/';
+var q=new URLSearchParams(location.search);
+var src=(q.get('utm_source')||'').toLowerCase();
+if(!src){var r=document.referrer;src=r.indexOf('instagram')>-1?'instagram':r.indexOf('youtube')>-1?'youtube':r.indexOf('tiktok')>-1?'tiktok':r?'outro':'direto';}
+if(['instagram','youtube','tiktok','direto','outro','catalogo','vitrine'].indexOf(src)<0)src='outro';
+var d=new Date(),dia=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function hit(k){fetch(API+k,{mode:'cors',cache:'no-store',keepalive:true}).catch(function(){});}
+var page=document.body.getAttribute('data-page')||'vitrine';
+hit('visita-'+page);hit('visita-'+page+'-'+dia);hit('origem-'+page+'-'+src);
+document.querySelectorAll('[data-track]').forEach(function(a){
+ a.addEventListener('click',function(){var t=a.getAttribute('data-track');hit('clique-'+t);hit('clique-'+t+'-'+dia);hit('clique-'+t+'-de-'+src);});
+});
+}catch(e){}})();
+</script>
 </body>
 </html>
